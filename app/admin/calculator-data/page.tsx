@@ -221,7 +221,7 @@ export default function CalculatorDataPage() {
         <div className="mb-6 flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold mb-2">
-              Prijsmatrix - Bart's Kozijnen
+              Prijsmatrix - Tomas Kozijnen
             </h1>
             <p className="text-gray-600">
               Vul de basis prijzen in, calculator doet de rest
@@ -564,7 +564,13 @@ export default function CalculatorDataPage() {
                         <input
                           type="number"
                           value={
-                            prijzen[`kleur-${kleur}` as keyof typeof prijzen]
+                            typeof prijzen[
+                              `kleur-${kleur}` as keyof typeof prijzen
+                            ] === "number"
+                              ? prijzen[
+                                  `kleur-${kleur}` as keyof typeof prijzen
+                                ]
+                              : 0
                           }
                           onChange={(e) =>
                             setPrijzen({
@@ -1077,7 +1083,7 @@ export default function CalculatorDataPage() {
             </div>
 
             <div className="bg-yellow-50 border-2 border-yellow-300 rounded-lg p-4">
-              <p className="font-bold text-yellow-900 mb-2">✅ Klaar, Bart?</p>
+              <p className="font-bold text-yellow-900 mb-2">✅ Klaar, Tomas?</p>
               <p className="text-sm text-yellow-800">
                 Klik op groene "Download Matrix" knop bovenaan en stuur het
                 bestand naar Tom via WhatsApp
